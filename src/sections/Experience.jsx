@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { 
   Briefcase, 
   GraduationCap, 
-  Award, 
   Terminal, 
   Calendar, 
   ChevronRight,
@@ -16,7 +15,6 @@ export default function Experience() {
     'Education': GraduationCap,
     'Technical Learning': Terminal,
     'Development Journey': Briefcase,
-    'Personal Achievements': Award,
   };
 
   return (

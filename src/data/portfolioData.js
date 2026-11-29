@@ -299,20 +299,6 @@ export const experienceTimeline = [
   {
     id: 1,
     year: "2025",
-    title: "Inaugural Projects & Open-Source Beginnings",
-    role: "Personal Achievements",
-    category: "Personal Achievements",
-    description: "Commenced public building, establishing GitHub profile (@Aryanhv-653), and engineering real-world projects from day one.",
-    points: [
-      "Architected and deployed responsive web projects utilizing React, Vite, and GitHub Pages.",
-      "Researched and conceptualized Deepfake Awareness and Detection System architectures.",
-      "Cultivated a disciplined daily routine of coding, video editing, problem-solving, and continuous growth."
-    ],
-    badge: "Origin 2025"
-  },
-  {
-    id: 2,
-    year: "2025",
     title: "Computer Science & Engineering Foundations (AI & ML)",
     role: "Formal Education",
     category: "Education",
@@ -325,7 +311,7 @@ export const experienceTimeline = [
     badge: "Academic"
   },
   {
-    id: 3,
+    id: 2,
     year: "2026",
     title: "Creative Development, Video Editing & Vibe Coding",
     role: "Creative Tech & Development Journey",
@@ -339,7 +325,7 @@ export const experienceTimeline = [
     badge: "Creative Tech"
   },
   {
-    id: 4,
+    id: 3,
     year: "2026",
     title: "Advanced Systems, AI & Modern Web Engineering",
     role: "Technical Learning & Engineering",

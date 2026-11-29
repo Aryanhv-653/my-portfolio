@@ -4,11 +4,11 @@ export const personalInfo = {
   headline: "Building Digital Experiences.",
   subtitle: "Developer | Technology Enthusiast | Creative Thinker | Editor | Vibe Coder",
   identities: [
-    { title: "Developer", color: "text-cyan-400" },
-    { title: "Technology Enthusiast", color: "text-violet-400" },
-    { title: "Creative Thinker", color: "text-pink-400" },
-    { title: "Editor", color: "text-amber-400" },
-    { title: "Vibe Coder", color: "text-emerald-400" },
+    { title: "Developer", color: "text-zinc-300" },
+    { title: "Technology Enthusiast", color: "text-zinc-300" },
+    { title: "Creative Thinker", color: "text-zinc-300" },
+    { title: "Editor", color: "text-zinc-300" },
+    { title: "Vibe Coder", color: "text-zinc-300" },
   ],
   aboutShort: "I am a developer and creative technologist driven by the pursuit of futuristic digital experiences, blending engineering rigor with video editing, vibe coding, and immersive interactive design.",
   aboutLong: [
@@ -21,7 +21,8 @@ export const personalInfo = {
   email: "aryanhv653@gmail.com",
   github: "https://github.com/Aryanhv-653",
   linkedin: "https://linkedin.com",
-  twitter: "https://twitter.com",
+  instagram: "https://www.instagram.com/aryan_.gowda/",
+  instagramUsername: "aryan_.gowda",
 };
 
 // Specifically requested skills with rich categorical breakdown (NO fake percentages!)
@@ -48,7 +49,7 @@ export const skillsData = [
   },
   {
     id: "html",
-    name: "HTML5",
+    name: "HTML",
     category: "Frontend Core",
     icon: "FileCode",
     tag: "Semantic Web",
@@ -58,7 +59,7 @@ export const skillsData = [
   },
   {
     id: "css",
-    name: "CSS3 / Modern Styling",
+    name: "CSS",
     category: "Frontend Core",
     icon: "Palette",
     tag: "Styling & Responsive",
@@ -120,39 +121,32 @@ export const skillsData = [
 
 export const projectsData = [
   {
-    id: 1,
-    title: "Aryan H V Portfolio // Quantum Web Experience",
-    category: "Creative Dev",
-    shortDescription: "Personal futuristic portfolio engineered with React, Vite, Tailwind CSS, Framer Motion, and GSAP. Features 3D tilt effects, interactive canvas constellations, and glassmorphic telemetry.",
-    tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "GSAP"],
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop",
-    demoUrl: "https://aryanhv-653.github.io/my-portfolio/",
-    githubPagesUrl: "https://aryanhv-653.github.io/my-portfolio/",
-    githubRepoUrl: "https://github.com/Aryanhv-653/my-portfolio",
-    featured: true,
-    deploymentStatus: "Live on GitHub Pages",
-    highlights: "Sub-second load time, zero runtime warnings, responsive across all mobile & desktop viewports.",
-    features: [
-      "Custom interactive canvas particle system with mouse avoidance",
-      "GSAP ScrollTrigger parallax and scrubbed section transitions",
-      "Framer Motion 3D tilt cards with specular light sheen",
-      "Dynamic client-side contact form validation with celebratory confetti"
-    ],
-    implementationDetails: "Engineered from scratch using modern React 19 and Vite 8 with manual chunking for optimal delivery. Implements responsive CSS Grid, glassmorphism filters, and strict reduced-motion accessibility guidelines."
-  },
-  {
     id: 2,
     title: "Deepfake Awareness & Detection System",
     category: "AI & ML",
     shortDescription: "An intelligent multimedia forensics system identifying synthetic media, audio spoofing, and visual face-swap manipulation using neural pattern analysis.",
     tech: ["Python", "Machine Learning", "OpenCV", "TensorFlow", "React"],
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop",
-    demoUrl: null, // Pending deployment URL from user
-    githubPagesUrl: null, // Pending GitHub Pages URL from user
+    demoUrl: null,
+    githubPagesUrl: null,
     githubRepoUrl: "https://github.com/Aryanhv-653/deepfake-detection-system",
     featured: true,
-    deploymentStatus: "Active Research & Development",
+    deploymentStatus: "Interactive Telemetry Engine Ready",
     highlights: "Multi-frame artifact frequency analysis, landmark inconsistency detection, real-time confidence scores.",
+    problemStatement: "The rapid proliferation of generative adversarial networks (GANs) and diffusion models has made ultra-realistic face swapping and synthetic voice cloning accessible to bad actors, undermining digital trust and media integrity.",
+    projectObjectives: [
+      "Engineer real-time facial landmark motion inconsistency detection across multi-frame sequences.",
+      "Implement 2D Fast Fourier Transform (2D-FFT) to detect high-frequency spectral artifacts from generative upsampling.",
+      "Analyze voice mel-spectrograms for phase cancellations and synthetic neural vocoder irregularities.",
+      "Provide transparent forensic confidence metrics with explainable visual telemetry overlays."
+    ],
+    architectureOverview: "Two-stage neural forensic pipeline: video frames pass through OpenCV landmark triangulation and MediaPipe face mesh geometry, followed by frequency-domain spectral analysis and CNN temporal anomaly evaluation.",
+    installationInstructions: [
+      "git clone https://github.com/Aryanhv-653/deepfake-detection-system.git",
+      "cd deepfake-detection-system && pip install -r requirements.txt",
+      "python -m venv venv && source venv/bin/activate",
+      "python app.py --port 5000"
+    ],
     features: [
       "Facial landmark motion inconsistency analysis across video frames",
       "Fourier frequency analysis for generative blending artifact detection",
@@ -168,12 +162,25 @@ export const projectsData = [
     shortDescription: "A next-generation neural command center orchestrating autonomous AI agents with real-time telemetry and streaming visualizations.",
     tech: ["React", "Python", "Tailwind CSS", "Framer Motion", "WebSockets"],
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop",
-    demoUrl: null, // Pending deployment URL from user
-    githubPagesUrl: null, // Pending GitHub Pages URL from user
+    demoUrl: null,
+    githubPagesUrl: null,
     githubRepoUrl: "https://github.com/Aryanhv-653/neurosphere-ai",
     featured: true,
-    deploymentStatus: "Repository Configured (Pending Live URL)",
+    deploymentStatus: "Interactive Telemetry Engine Ready",
     highlights: "Sub-50ms latency, multi-agent visual graph, dark cyber aesthetic.",
+    problemStatement: "Modern multi-agent architectures lack unified, real-time observability into decentralized reasoning paths, token generation velocity, and inter-agent task delegation graphs.",
+    projectObjectives: [
+      "Construct an interactive Directed Acyclic Graph (DAG) visualizer representing agent reasoning states.",
+      "Stream token generation velocity metrics over low-latency duplex WebSockets.",
+      "Implement state branching and memory tree rollback capabilities for hallucination mitigation.",
+      "Provide an intuitive command-center HUD for autonomous LLM agent fleet control."
+    ],
+    architectureOverview: "React 19 interactive HUD layer communicating over asynchronous WebSockets to a FastAPI multi-agent reasoning orchestrator backed by FAISS vector embeddings.",
+    installationInstructions: [
+      "git clone https://github.com/Aryanhv-653/neurosphere-ai.git",
+      "cd neurosphere-ai && npm install",
+      "npm run dev -- --port 3000"
+    ],
     features: [
       "Real-time visual node graph showing multi-agent reasoning paths",
       "WebSocket streaming response decoder with token velocity metrics",
@@ -189,12 +196,26 @@ export const projectsData = [
     shortDescription: "Low-overhead system diagnostic daemon and graphical terminal dashboard written in C and modern reactive web UI.",
     tech: ["C Programming", "React", "Tailwind CSS", "REST API", "JSON"],
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
-    demoUrl: null, // Pending deployment URL from user
-    githubPagesUrl: null, // Pending GitHub Pages URL from user
+    demoUrl: null,
+    githubPagesUrl: null,
     githubRepoUrl: "https://github.com/Aryanhv-653/apex-core-monitor",
     featured: false,
-    deploymentStatus: "Repository Configured (Pending Live URL)",
+    deploymentStatus: "Interactive Telemetry Engine Ready",
     highlights: "Direct memory mapping, process lifecycle telemetry, zero runtime memory leaks.",
+    problemStatement: "High-level operating system diagnostic tools introduce significant CPU overhead and garbage collection pauses, preventing deterministic kernel profiling in resource-constrained environments.",
+    projectObjectives: [
+      "Develop an ISO C daemon utilizing direct /proc and /sys kernel interface memory mappings.",
+      "Map virtual memory page arenas and quantify heap fragmentation with microsecond sampling frequency.",
+      "Provide lightweight JSON telemetry endpoints without heap allocation overhead during sampling.",
+      "Offer interactive process lifecycle management (PID inspection and graceful task termination)."
+    ],
+    architectureOverview: "Low-overhead POSIX C diagnostic daemon exposing microsecond-sampled kernel statistics to a reactive web telemetry console over high-speed REST and IPC channels.",
+    installationInstructions: [
+      "git clone https://github.com/Aryanhv-653/apex-core-monitor.git",
+      "cd apex-core-monitor && make release",
+      "./bin/apex_daemon --port 8080",
+      "open http://localhost:8080 in browser"
+    ],
     features: [
       "Direct kernel statistics parsing with microsecond sampling frequency",
       "Virtual memory page breakdown and heap fragmentation visualizer",
@@ -208,14 +229,27 @@ export const projectsData = [
     title: "Vortex Motion & Video Studio",
     category: "Creative Dev",
     shortDescription: "High-impact visual editing showcase and interactive motion environment demonstrating video editing workflows, Premiere Pro, After Effects, and vibe coding.",
-    tech: ["JavaScript ES6+", "After Effects", "Premiere Pro", "GSAP", "CSS3"],
+    tech: ["JavaScript ES6+", "After Effects", "Premiere Pro", "GSAP", "CSS"],
     image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1000&auto=format&fit=crop",
-    demoUrl: null, // Pending deployment URL from user
-    githubPagesUrl: null, // Pending GitHub Pages URL from user
+    demoUrl: null,
+    githubPagesUrl: null,
     githubRepoUrl: "https://github.com/Aryanhv-653/vortex-motion-studio",
     featured: true,
-    deploymentStatus: "Creative Media Showcase (Pending Live URL)",
+    deploymentStatus: "Interactive Telemetry Engine Ready",
     highlights: "60 FPS GPU-accelerated motion graphics, synchronized typography and sound design.",
+    problemStatement: "Bridging the gap between professional video post-production (After Effects, Premiere Pro) and interactive web experiences requires optimized GPU timeline rendering and zero-latency kinetic typography.",
+    projectObjectives: [
+      "Build a GPU-accelerated canvas compositor capable of real-time post-processing shader filters.",
+      "Implement an interactive multi-track timeline scrubber with synchronized timecode and audio stems.",
+      "Blend cinematic color grading LUTs (Cyberpunk Neon, High-Contrast Noir) with kinetic web typography.",
+      "Integrate Adobe After Effects motion curve logic into web browser keyframe interpolation."
+    ],
+    architectureOverview: "HTML5 Canvas rendering engine combined with GSAP timeline scrubbers and custom CSS/WebGL shader filters for 60 FPS multimedia playback.",
+    installationInstructions: [
+      "git clone https://github.com/Aryanhv-653/vortex-motion-studio.git",
+      "cd vortex-motion-studio && npm install",
+      "npm run dev"
+    ],
     features: [
       "Custom kinetic typography and video transition choreography",
       "Audio-reactive visual pulse and holographic color grading",
@@ -229,14 +263,27 @@ export const projectsData = [
     title: "HyperLink: Realtime Collab Hub",
     category: "Web Apps",
     shortDescription: "Distributed collaborative canvas workspace enabling multi-user state synchronization and secure end-to-end messaging.",
-    tech: ["React", "JavaScript", "Node.js", "WebSockets", "CSS3"],
+    tech: ["React", "JavaScript", "Node.js", "WebSockets", "CSS"],
     image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=1000&auto=format&fit=crop",
-    demoUrl: null, // Pending deployment URL from user
-    githubPagesUrl: null, // Pending GitHub Pages URL from user
+    demoUrl: null,
+    githubPagesUrl: null,
     githubRepoUrl: "https://github.com/Aryanhv-653/hyperlink-collab",
     featured: false,
-    deploymentStatus: "Repository Configured (Pending Live URL)",
+    deploymentStatus: "Interactive Telemetry Engine Ready",
     highlights: "Conflict-free replicated data types (CRDT), seamless room discovery.",
+    problemStatement: "Distributed creative teams require conflict-free real-time whiteboard collaboration without central coordinator latency or data loss during network partitions.",
+    projectObjectives: [
+      "Implement Conflict-Free Replicated Data Types (CRDTs) for deterministic state convergence across peers.",
+      "Enable peer-to-peer WebRTC data channels for sub-30ms cursor tracking and drawing synchronization.",
+      "Provide end-to-end cryptographic room isolation and dynamic peer mesh discovery.",
+      "Support vector drawing primitives, shape manipulation, and live collaborator presence indicators."
+    ],
+    architectureOverview: "Decentralized state engine utilizing Yjs CRDTs synchronized over WebRTC data channels with WebSocket fallback signalling.",
+    installationInstructions: [
+      "git clone https://github.com/Aryanhv-653/hyperlink-collab.git",
+      "cd hyperlink-collab && npm install",
+      "npm run dev"
+    ],
     features: [
       "Real-time synchronized cursor presence for connected collaborators",
       "Conflict-free shared whiteboard and text scratchpad",
@@ -247,39 +294,25 @@ export const projectsData = [
   }
 ];
 
-// Experience timeline strictly starting in 2025 as requested
+// Experience timeline strictly in chronological progression from 2025 to 2026
 export const experienceTimeline = [
   {
     id: 1,
-    year: "2025 — Present",
-    title: "Advanced Systems, AI & Modern Web Engineering",
-    role: "Technical Learning & Engineering",
-    category: "Technical Learning",
-    description: "Deep dive into reactive frontend architectures, cognitive artificial intelligence models, and computational foundations in C and Python.",
+    year: "2025",
+    title: "Inaugural Projects & Open-Source Beginnings",
+    role: "Personal Achievements",
+    category: "Personal Achievements",
+    description: "Commenced public building, establishing GitHub profile (@Aryanhv-653), and engineering real-world projects from day one.",
     points: [
-      "Mastering modern React component architecture, custom hooks, and state lifecycle management.",
-      "Developing neural interfaces, computer vision experiments, and machine learning pipelines in Python.",
-      "Practicing low-level computational algorithms, pointers, and memory architecture in C."
+      "Architected and deployed responsive web projects utilizing React, Vite, and GitHub Pages.",
+      "Researched and conceptualized Deepfake Awareness and Detection System architectures.",
+      "Cultivated a disciplined daily routine of coding, video editing, problem-solving, and continuous growth."
     ],
-    badge: "Active Focus"
+    badge: "Origin 2025"
   },
   {
     id: 2,
-    year: "2025 — Present",
-    title: "Creative Development, Video Editing & Vibe Coding",
-    role: "Creative Tech & Development Journey",
-    category: "Development Journey",
-    description: "Fusing software engineering with motion graphics and rapid AI-augmented 'vibe coding' to build aesthetic, modern digital experiences.",
-    points: [
-      "Crafting interactive web animations with GSAP ScrollTrigger and Framer Motion spring physics.",
-      "Producing dynamic motion designs and video edits using Adobe Premiere Pro and After Effects.",
-      "Embracing modern vibe-coding workflows to prototype and iterate on interactive web products with speed."
-    ],
-    badge: "Core Discipline"
-  },
-  {
-    id: 3,
-    year: "2025 — Present",
+    year: "2025",
     title: "Computer Science & Engineering Foundations (AI & ML)",
     role: "Formal Education",
     category: "Education",
@@ -292,18 +325,32 @@ export const experienceTimeline = [
     badge: "Academic"
   },
   {
-    id: 4,
-    year: "2025",
-    title: "Inaugural Projects & Open-Source Beginnings",
-    role: "Personal Achievements",
-    category: "Personal Achievements",
-    description: "Commenced public building, establishing GitHub profile (@Aryanhv-653), and engineering real-world projects from day one.",
+    id: 3,
+    year: "2026",
+    title: "Creative Development, Video Editing & Vibe Coding",
+    role: "Creative Tech & Development Journey",
+    category: "Development Journey",
+    description: "Fusing software engineering with motion graphics and rapid AI-augmented 'vibe coding' to build aesthetic, modern digital experiences.",
     points: [
-      "Architected and deployed premium futuristic developer portfolio utilizing React, Vite, and GitHub Pages.",
-      "Researched and conceptualized Deepfake Awareness and Detection System architectures.",
-      "Cultivated a disciplined daily routine of coding, video editing, problem-solving, and continuous growth."
+      "Crafting interactive web animations with GSAP ScrollTrigger and Framer Motion spring physics.",
+      "Producing dynamic motion designs and video edits using Adobe Premiere Pro and After Effects.",
+      "Embracing modern vibe-coding workflows to prototype and iterate on interactive web products with speed."
     ],
-    badge: "Origin 2025"
+    badge: "Creative Tech"
+  },
+  {
+    id: 4,
+    year: "2026",
+    title: "Advanced Systems, AI & Modern Web Engineering",
+    role: "Technical Learning & Engineering",
+    category: "Technical Learning",
+    description: "Deep dive into reactive frontend architectures, cognitive artificial intelligence models, and computational foundations in C and Python.",
+    points: [
+      "Mastering modern React component architecture, custom hooks, and state lifecycle management.",
+      "Developing neural interfaces, computer vision experiments, and machine learning pipelines in Python.",
+      "Practicing low-level computational algorithms, pointers, and memory architecture in C."
+    ],
+    badge: "Active Engineering"
   }
 ];
 

@@ -11,12 +11,29 @@ import {
   Cpu, 
   CheckCircle2,
   Play,
-  Activity,
-  Zap
+  Code,
+  BookOpen,
+  Target,
+  Workflow
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import TiltCard from '../components/TiltCard';
 import { GithubIcon } from '../components/SocialIcons';
+
+// Interactive live demo engines for all 5 projects
+import DeepfakeDemo from '../components/demos/DeepfakeDemo';
+import NeuroSphereDemo from '../components/demos/NeuroSphereDemo';
+import ApexCoreDemo from '../components/demos/ApexCoreDemo';
+import VortexMotionDemo from '../components/demos/VortexMotionDemo';
+import HyperLinkDemo from '../components/demos/HyperLinkDemo';
+
+const DEMO_COMPONENTS = {
+  2: DeepfakeDemo,
+  3: NeuroSphereDemo,
+  4: ApexCoreDemo,
+  5: VortexMotionDemo,
+  6: HyperLinkDemo,
+};
 
 const categories = ['All', 'AI & ML', 'Creative Dev', 'Systems', 'Web Apps'];
 
@@ -24,12 +41,6 @@ export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeModalProject, setActiveModalProject] = useState(null);
   const [modalTab, setModalTab] = useState('specs'); // 'specs' | 'demo'
-  const [simulatedState, setSimulatedState] = useState({
-    scanning: false,
-    progress: 100,
-    statusText: 'System Ready',
-    activeMetric: 98.4
-  });
 
   const filteredProjects = selectedCategory === 'All'
     ? projectsData
@@ -38,24 +49,6 @@ export default function Projects() {
   const openModal = (project, tab = 'specs') => {
     setActiveModalProject(project);
     setModalTab(tab);
-    setSimulatedState({
-      scanning: false,
-      progress: 100,
-      statusText: 'Telemetry Active // Nominal',
-      activeMetric: 98.4
-    });
-  };
-
-  const handleSimulateAction = () => {
-    setSimulatedState((prev) => ({ ...prev, scanning: true, statusText: 'Processing Neural Telemetry...' }));
-    setTimeout(() => {
-      setSimulatedState({
-        scanning: false,
-        progress: 100,
-        statusText: 'Analysis Complete // Verification: Passed',
-        activeMetric: +(94 + Math.random() * 5).toFixed(1)
-      });
-    }, 1200);
   };
 
   return (
@@ -205,7 +198,7 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  {/* Card Action Buttons: Live Demo, GitHub Pages, and GitHub Repository */}
+                    {/* Card Action Buttons: Live Demo, GitHub Pages (if configured), and GitHub Repository */}
                   <div className="px-6 pb-6 pt-3 border-t border-white/5 flex items-center justify-between gap-2">
                     {/* Live Demo Button: Opens Live URL or launches Interactive Demo */}
                     {project.demoUrl ? (
@@ -221,7 +214,7 @@ export default function Projects() {
                     ) : (
                       <button
                         onClick={() => openModal(project, 'demo')}
-                        title="Launch Interactive Live Demo console"
+                        title="Launch Interactive Live Demo Engine"
                         className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-mono uppercase tracking-wider text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400 transition-all duration-300"
                       >
                         <Play className="w-3.5 h-3.5 text-cyan-400 fill-cyan-400/30" />
@@ -229,8 +222,8 @@ export default function Projects() {
                       </button>
                     )}
 
-                    {/* GitHub Pages Link (Right side of Live Demo) */}
-                    {project.githubPagesUrl ? (
+                    {/* GitHub Pages Link (Only rendered if configured) */}
+                    {project.githubPagesUrl && (
                       <a
                         href={project.githubPagesUrl}
                         target="_blank"
@@ -240,18 +233,10 @@ export default function Projects() {
                       >
                         <Globe className="w-4 h-4" />
                       </a>
-                    ) : (
-                      <button
-                        onClick={() => openModal(project, 'demo')}
-                        title="GitHub Pages Live Demo"
-                        className="flex items-center justify-center p-2.5 rounded-xl text-neutral-400 hover:text-cyan-300 bg-white/[0.03] border border-white/5 hover:border-cyan-400/30 transition-all duration-300"
-                      >
-                        <Globe className="w-4 h-4" />
-                      </button>
                     )}
 
                     {/* GitHub Source Repository Link */}
-                    {project.githubRepoUrl ? (
+                    {project.githubRepoUrl && (
                       <a
                         href={project.githubRepoUrl}
                         target="_blank"
@@ -262,14 +247,6 @@ export default function Projects() {
                       >
                         <GithubIcon className="w-4 h-4" />
                       </a>
-                    ) : (
-                      <button
-                        onClick={() => openModal(project, 'specs')}
-                        title="Source Code repository"
-                        className="flex items-center justify-center p-2.5 rounded-xl text-neutral-500 hover:text-neutral-300 bg-white/[0.03] border border-white/5 transition-all duration-300"
-                      >
-                        <GithubIcon className="w-4 h-4" />
-                      </button>
                     )}
                   </div>
                 </TiltCard>
@@ -294,14 +271,14 @@ export default function Projects() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl my-8 rounded-3xl glass-panel bg-[#0d0d17] border border-cyan-400/40 shadow-glow-cyan p-6 sm:p-8 overflow-hidden"
+              className="relative w-full max-w-4xl my-8 rounded-3xl glass-panel bg-[#0d0d17] border border-cyan-400/40 shadow-glow-cyan p-6 sm:p-8 overflow-hidden max-h-[90vh] flex flex-col"
             >
               {/* Header */}
-              <div className="flex items-start justify-between mb-4">
+              <div className="flex items-start justify-between mb-4 shrink-0">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-mono text-xs text-cyan-400 uppercase tracking-widest">
-                      {activeModalProject.category} // SYSTEM OVERVIEW
+                      {activeModalProject.category} // PROJECT OVERVIEW
                     </span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
                       {activeModalProject.deploymentStatus}
@@ -320,16 +297,17 @@ export default function Projects() {
               </div>
 
               {/* Navigation Tabs in Modal: Specifications vs Interactive Live Demo */}
-              <div className="flex items-center gap-2 mb-6 p-1 rounded-xl bg-white/[0.04] border border-white/5">
+              <div className="flex items-center gap-2 mb-6 p-1 rounded-xl bg-white/[0.04] border border-white/5 shrink-0">
                 <button
                   onClick={() => setModalTab('specs')}
-                  className={`flex-1 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all ${
+                  className={`flex-1 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                     modalTab === 'specs'
                       ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-glow-cyan'
                       : 'text-neutral-400 hover:text-white'
                   }`}
                 >
-                  System Specifications
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>View Specifications</span>
                 </button>
                 <button
                   onClick={() => setModalTab('demo')}
@@ -340,178 +318,177 @@ export default function Projects() {
                   }`}
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  Interactive Live Demo
+                  <span>Interactive Live Demo Engine</span>
                 </button>
               </div>
 
-              {modalTab === 'specs' ? (
-                <>
-                  {/* Thumbnail */}
-                  <div className="aspect-video w-full rounded-2xl overflow-hidden mb-6 border border-white/10 relative">
-                    <img
-                      src={activeModalProject.image}
-                      alt={activeModalProject.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d17] via-transparent to-transparent" />
-                  </div>
-
-                  {/* Overview Description */}
-                  <p className="text-neutral-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
-                    {activeModalProject.shortDescription}
-                  </p>
-
-                  {/* Key Features & Capabilities */}
-                  {activeModalProject.features && (
-                    <div className="mb-6 p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                      <h4 className="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5" /> Key Architectural Features
-                      </h4>
-                      <ul className="space-y-1.5">
-                        {activeModalProject.features.map((feat, idx) => (
-                          <li key={idx} className="flex items-start text-xs text-neutral-300">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5 mr-2" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
+              {/* Modal Scrollable Body */}
+              <div className="overflow-y-auto flex-1 pr-1 space-y-6">
+                {modalTab === 'specs' ? (
+                  <>
+                    {/* Thumbnail */}
+                    <div className="aspect-video w-full rounded-2xl overflow-hidden mb-6 border border-white/10 relative">
+                      <img
+                        src={activeModalProject.image}
+                        alt={activeModalProject.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d17] via-transparent to-transparent" />
                     </div>
-                  )}
 
-                  {/* Implementation Details */}
-                  {activeModalProject.implementationDetails && (
-                    <div className="mb-6 p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                      <h4 className="font-mono text-xs text-violet-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Cpu className="w-3.5 h-3.5" /> Implementation &amp; Engineering Details
+                    {/* Overview Description */}
+                    <p className="text-neutral-300 text-sm sm:text-base leading-relaxed font-sans">
+                      {activeModalProject.shortDescription}
+                    </p>
+
+                    {/* Problem Statement */}
+                    {activeModalProject.problemStatement && (
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <h4 className="font-mono text-xs text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <Target className="w-3.5 h-3.5" /> Problem Statement
+                        </h4>
+                        <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                          {activeModalProject.problemStatement}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Project Objectives */}
+                    {activeModalProject.projectObjectives && (
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <h4 className="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <BookOpen className="w-3.5 h-3.5" /> Project Objectives &amp; Milestones
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {activeModalProject.projectObjectives.map((obj, idx) => (
+                            <li key={idx} className="flex items-start text-xs text-neutral-300">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5 mr-2" />
+                              <span>{obj}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Architecture Overview */}
+                    {activeModalProject.architectureOverview && (
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <h4 className="font-mono text-xs text-violet-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <Workflow className="w-3.5 h-3.5" /> Architectural Overview
+                        </h4>
+                        <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                          {activeModalProject.architectureOverview}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Key Features & Capabilities */}
+                    {activeModalProject.features && (
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <h4 className="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <Layers className="w-3.5 h-3.5" /> Key Architectural Features
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {activeModalProject.features.map((feat, idx) => (
+                            <li key={idx} className="flex items-start text-xs text-neutral-300">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5 mr-2" />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Implementation Details */}
+                    {activeModalProject.implementationDetails && (
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <h4 className="font-mono text-xs text-violet-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <Cpu className="w-3.5 h-3.5" /> Implementation &amp; Engineering Details
+                        </h4>
+                        <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                          {activeModalProject.implementationDetails}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Installation & Setup Instructions */}
+                    {activeModalProject.installationInstructions && (
+                      <div className="p-4 rounded-xl bg-black/60 border border-white/10 font-mono">
+                        <h4 className="text-xs text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <Code className="w-3.5 h-3.5" /> Installation &amp; Local Execution Setup
+                        </h4>
+                        <div className="p-3 rounded-lg bg-[#050508] border border-white/5 space-y-1 text-xs">
+                          {activeModalProject.installationInstructions.map((cmd, idx) => (
+                            <div key={idx} className="text-cyan-300">
+                              <span className="text-neutral-500 select-none mr-2">&gt;</span>
+                              <code>{cmd}</code>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Architectural Metrics */}
+                    <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                      <h4 className="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-1">
+                        Key Metrics &amp; Highlights
                       </h4>
-                      <p className="text-xs text-neutral-300 leading-relaxed font-sans">
-                        {activeModalProject.implementationDetails}
+                      <p className="text-xs text-neutral-300 font-mono">
+                        {activeModalProject.highlights}
                       </p>
                     </div>
-                  )}
 
-                  {/* Architectural Metrics */}
-                  <div className="mb-6 p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                    <h4 className="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-1">
-                      Key Metrics &amp; Highlights
-                    </h4>
-                    <p className="text-xs text-neutral-300 font-mono">
-                      {activeModalProject.highlights}
-                    </p>
-                  </div>
-
-                  {/* Technology Stack Pills */}
-                  <div className="mb-6">
-                    <h4 className="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2">
-                      Technologies Utilized
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeModalProject.tech.map((t, idx) => (
-                        <span key={idx} className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono text-cyan-300">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              ) : (
-                /* Interactive Live Demo Console */
-                <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-[#08080c] border border-cyan-500/30 relative overflow-hidden">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
-                      <div className="flex items-center space-x-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="font-mono text-xs text-cyan-300 uppercase tracking-wider">
-                          LIVE SIMULATION CONSOLE // {activeModalProject.title}
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono text-neutral-500">HOST: RUNTIME_NODE_01</span>
-                    </div>
-
-                    {/* Live Telemetry Display */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                        <span className="text-[10px] font-mono text-neutral-400 uppercase block">Confidence / Metric</span>
-                        <span className="font-mono text-lg font-bold text-cyan-400">{simulatedState.activeMetric}%</span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                        <span className="text-[10px] font-mono text-neutral-400 uppercase block">Engine Latency</span>
-                        <span className="font-mono text-lg font-bold text-emerald-400">14.2 ms</span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 col-span-2 sm:col-span-1">
-                        <span className="text-[10px] font-mono text-neutral-400 uppercase block">Pipeline State</span>
-                        <span className="font-mono text-xs font-medium text-violet-300 truncate block mt-1">
-                          {simulatedState.scanning ? 'RUNNING...' : 'READY'}
-                        </span>
+                    {/* Technology Stack Pills */}
+                    <div>
+                      <h4 className="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2">
+                        Technologies Utilized
+                      </h4>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeModalProject.tech.map((t, idx) => (
+                          <span key={idx} className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono text-cyan-300">
+                            {t}
+                          </span>
+                        ))}
                       </div>
                     </div>
-
-                    <div className="p-3 rounded-xl bg-black/50 border border-white/5 font-mono text-xs text-neutral-300 mb-4">
-                      <div className="text-[10px] text-neutral-500 uppercase mb-1">Terminal Stream:</div>
-                      <p className="text-cyan-300">&gt; {simulatedState.statusText}</p>
-                    </div>
-
-                    {/* Interactive Action inside Live Demo */}
-                    <button
-                      onClick={handleSimulateAction}
-                      disabled={simulatedState.scanning}
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-glow-cyan transition-all disabled:opacity-50"
-                    >
-                      {simulatedState.scanning ? (
-                        <>
-                          <Activity className="w-4 h-4 animate-spin text-cyan-300" />
-                          <span>Simulating Live Stream...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Zap className="w-4 h-4 text-cyan-300" />
-                          <span>Trigger Live Benchmark Run</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {activeModalProject.demoUrl && (
-                    <div className="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-between">
-                      <div>
-                        <div className="text-xs font-semibold text-white">Full Live Web Environment Deployed</div>
-                        <div className="text-[11px] font-mono text-neutral-400">Available at official GitHub Pages endpoint</div>
-                      </div>
-                      <a
-                        href={activeModalProject.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500 text-black font-semibold text-xs uppercase tracking-wider hover:bg-cyan-400 transition-colors shadow-sm"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" /> Open Tab
-                      </a>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Modal Action Buttons: Launch Live Environment, GitHub Pages, and Source Code */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-white/10 mt-6">
-                {/* Launch Live Environment */}
-                {activeModalProject.demoUrl ? (
-                  <a
-                    href={activeModalProject.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs uppercase tracking-wider shadow-glow-cyan transition-all"
-                  >
-                    <ExternalLink className="w-4 h-4" /> Launch Live Environment
-                  </a>
+                  </>
                 ) : (
+                  /* Live Interactive Engine Component */
+                  <div className="space-y-4">
+                    {(() => {
+                      const ActiveDemo = DEMO_COMPONENTS[activeModalProject.id];
+                      return ActiveDemo ? (
+                        <ActiveDemo />
+                      ) : (
+                        <div className="p-8 text-center text-neutral-400 font-mono text-xs">
+                          Interactive telemetry engine initializing...
+                        </div>
+                      );
+                    })()}
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Action Buttons: Launch Interactive Engine, GitHub Pages, and Source Code */}
+              <div className="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-white/10 mt-6 shrink-0">
+                {/* Launch Live Engine */}
+                {modalTab === 'specs' ? (
                   <button
                     onClick={() => setModalTab('demo')}
                     className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-semibold text-xs uppercase tracking-wider shadow-glow-cyan transition-all"
                   >
-                    <Play className="w-4 h-4 fill-current" /> Launch Live Environment
+                    <Play className="w-4 h-4 fill-current" /> Launch Interactive Live Engine
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setModalTab('specs')}
+                    className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/[0.05] hover:bg-white/10 text-white font-semibold text-xs uppercase tracking-wider border border-white/10 transition-all"
+                  >
+                    <BookOpen className="w-4 h-4" /> View Full Specifications
                   </button>
                 )}
 
-                {/* GitHub Pages Site Link */}
+                {/* GitHub Pages Site Link if configured */}
                 {activeModalProject.githubPagesUrl ? (
                   <a
                     href={activeModalProject.githubPagesUrl}

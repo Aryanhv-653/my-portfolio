@@ -299,10 +299,10 @@ export const experienceTimeline = [
   {
     id: 1,
     year: "2025",
-    title: "Computer Science & Engineering Foundations (AI & ML)",
+    title: "Artificial Intelligence & Machine Learning",
     role: "Formal Education",
     category: "Education",
-    description: "Undergraduate degree program in Artificial Intelligence and Machine Learning, mastering foundational computer science concepts.",
+    description: "Exploring the foundations of Artificial Intelligence and Machine Learning, with a focus on intelligent algorithms, data-driven problem-solving, model development, and emerging AI technologies. Building practical knowledge by experimenting with machine learning techniques and developing intelligent solutions to real-world challenges.",
     points: [
       "Rigorous study of Data Structures, C Programming, Discrete Mathematics, and Computer Architecture.",
       "Comprehensive coursework on Artificial Intelligence, Neural Concepts, and Pattern Recognition.",

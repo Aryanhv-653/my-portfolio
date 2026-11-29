@@ -57,12 +57,11 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* System Telemetry Badge */}
-          <div className="flex items-center space-x-3 px-4 py-2 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs text-neutral-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>SYS_STATUS: ALL SYSTEMS NOMINAL</span>
-            <span className="text-neutral-600">|</span>
-            <span className="text-cyan-400">LATENCY: 12ms</span>
+          {/* Minimal Design Philosophy */}
+          <div className="px-4 py-2 rounded-xl bg-white/[0.03] border border-cyan-400/20 text-center shadow-[0_0_15px_rgba(0,240,255,0.05)]">
+            <p className="font-mono text-xs tracking-widest uppercase text-neutral-300">
+              DESIGNED WITH CURIOSITY. <span className="text-cyan-400 font-semibold">BUILT WITH PURPOSE.</span>
+            </p>
           </div>
 
           {/* Circular Back-to-Top Button */}

@@ -65,10 +65,8 @@ export default function Hero() {
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`inline-block mr-3 sm:mr-5 ${
-                word.toLowerCase().includes('digital')
-                  ? 'bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent glow-text-cyan'
-                  : word.toLowerCase().includes('experiences')
-                  ? 'bg-gradient-to-r from-violet-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent glow-text-violet'
+                word.toLowerCase().includes('experiences')
+                  ? 'text-cyan-400'
                   : 'text-white'
               }`}
             >
@@ -82,15 +80,15 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-2 text-sm sm:text-lg md:text-xl font-normal text-neutral-300 max-w-3xl mb-10 leading-relaxed font-sans px-2"
+          className="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5 gap-y-2 text-sm sm:text-base md:text-lg font-normal text-neutral-300 max-w-3xl mb-10 leading-relaxed font-sans px-2"
         >
           {personalInfo.identities.map((item, idx) => (
             <React.Fragment key={item.title}>
-              <span className={`${item.color} font-medium transition-colors hover:brightness-125 whitespace-nowrap`}>
+              <span className="text-zinc-300 font-normal hover:text-white transition-colors whitespace-nowrap">
                 {item.title}
               </span>
               {idx < personalInfo.identities.length - 1 && (
-                <span className="text-neutral-600 select-none">|</span>
+                <span className="text-cyan-400/60 select-none font-light">|</span>
               )}
             </React.Fragment>
           ))}

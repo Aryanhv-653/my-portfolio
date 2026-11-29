@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/portfolioData';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from '../components/SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '../components/SocialIcons';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -193,7 +193,7 @@ export default function Contact() {
                 {[
                   { name: 'GitHub', icon: GithubIcon, href: personalInfo.github, desc: 'Source Code' },
                   { name: 'LinkedIn', icon: LinkedinIcon, href: personalInfo.linkedin, desc: 'Professional' },
-                  { name: 'Twitter / X', icon: TwitterIcon, href: personalInfo.twitter, desc: 'Dispatches' },
+                  { name: 'Instagram', icon: InstagramIcon, href: personalInfo.instagram, desc: `@${personalInfo.instagramUsername}` },
                   { name: 'Email Direct', icon: Mail, href: `mailto:${personalInfo.email}`, desc: 'Inquiries' },
                 ].map((item) => (
                   <a
@@ -215,12 +215,6 @@ export default function Contact() {
                   </a>
                 ))}
               </div>
-            </div>
-
-            {/* Quick Status Pill */}
-            <div className="px-5 py-3 rounded-2xl bg-[#0f0f18] border border-emerald-500/30 flex items-center space-x-3 text-xs font-mono text-neutral-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Response Window: Typically within 24 hours</span>
             </div>
           </motion.div>
 

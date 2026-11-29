@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
+import profilePic from '../assets/profile.webp';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -31,14 +32,23 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col items-center">
         {/* Top bar with Monogram & Back-to-Top Button */}
         <div className="w-full flex flex-col md:flex-row items-center justify-between pb-12 border-b border-white/5 gap-8">
-          <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#12121e] to-[#09090f] border border-cyan-500/40 flex items-center justify-center shadow-glow-cyan">
-              <span className="font-display font-black text-xl bg-gradient-to-tr from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                {personalInfo.initials}
-              </span>
+          <div className="group flex items-center space-x-4">
+            {/* Premium circular profile portrait with subtle electric-blue glow and smooth hover animation */}
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 via-sky-300 to-blue-500 shadow-[0_0_15px_rgba(0,240,255,0.35)] transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] group-hover:scale-105 shrink-0">
+              <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0a12] border border-cyan-400/40 flex items-center justify-center">
+                <img
+                  src={profilePic}
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = '/profile.webp';
+                  }}
+                />
+              </div>
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-white">
+              <h3 className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
                 {personalInfo.name}
               </h3>
               <p className="text-xs font-mono text-cyan-400/90 tracking-wider">
@@ -112,7 +122,7 @@ export default function Footer() {
             {[
               { icon: GithubIcon, href: personalInfo.github, label: 'GitHub' },
               { icon: LinkedinIcon, href: personalInfo.linkedin, label: 'LinkedIn' },
-              { icon: TwitterIcon, href: personalInfo.twitter, label: 'Twitter' },
+              { icon: InstagramIcon, href: personalInfo.instagram, label: 'Instagram' },
               { icon: Mail, href: `mailto:${personalInfo.email}`, label: 'Email' }
             ].map(({ icon: Icon, href, label }) => (
               <a
@@ -129,15 +139,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom copyright & attribution */}
+        {/* Bottom copyright */}
         <div className="w-full pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
           <div className="flex items-center space-x-1.5">
             <span>© {CURRENT_YEAR} {personalInfo.name}. All rights reserved.</span>
-          </div>
-
-          <div className="flex items-center space-x-2 font-mono text-[11px]">
-            <span>DESIGNED WITH</span>
-            <span className="text-cyan-400">REACT + TAILWIND + FRAMER MOTION</span>
           </div>
         </div>
       </div>

@@ -82,7 +82,7 @@ export default function Navbar() {
                 className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = '/profile.webp';
+                  e.target.src = `${import.meta.env.BASE_URL}profile.jpg`;
                 }}
               />
             </div>

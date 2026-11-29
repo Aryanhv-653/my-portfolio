@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: './', // Ensures relative assets paths for GitHub Pages deployment
+  base: '/my-portfolio/', // Base path for GitHub Pages repository 'my-portfolio'
   server: {
     port: 3000,
     open: false,

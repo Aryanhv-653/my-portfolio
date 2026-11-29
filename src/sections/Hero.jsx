@@ -50,7 +50,7 @@ export default function Hero() {
           className="relative mb-8 group cursor-pointer"
         >
           {/* Subtle Ambient Glowing Pulse Aura */}
-          <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-500 to-violet-600 opacity-50 blur-md group-hover:opacity-85 group-hover:blur-lg transition-all duration-500 animate-pulse" />
+          <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-500 to-violet-600 opacity-50 blur-md group-hover:opacity-85 group-hover:blur-lg transition-all duration-500 animate-pulse pointer-events-none" />
 
           {/* Premium Futuristic Circular Border */}
           <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full p-[3px] bg-gradient-to-tr from-cyan-400 via-sky-300 to-violet-500 shadow-[0_0_25px_rgba(0,240,255,0.35)] group-hover:shadow-[0_0_40px_rgba(0,240,255,0.7)] group-hover:scale-105 transition-all duration-500">
@@ -59,7 +59,9 @@ export default function Hero() {
               <img
                 src={`${import.meta.env.BASE_URL}profile.jpg`}
                 alt={personalInfo.name}
-                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover object-[center_15%] transition-transform duration-700 ease-out group-hover:scale-110"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = `${import.meta.env.BASE_URL}profile.webp`;

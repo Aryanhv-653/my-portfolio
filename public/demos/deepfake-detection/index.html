@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepfake Awareness &amp; Detection System // Live Environment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #07070c;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    
+    /* Cyber grid overlay */
+    .bg-grid {
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    
+    /* Top Bar */
+    .top-bar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 10, 18, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-cyan {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #00f0ff;
+    }
+    .btn-cyan:hover {
+      background: rgba(0, 240, 255, 0.25);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .main-content {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+    }
+    .card {
+      background: rgba(13, 13, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .card-glow-cyan {
+      border-color: rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.06);
+    }
+
+    /* Sample Item Buttons */
+    .sample-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+      color: #94a3b8;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+    .sample-btn.active {
+      background: rgba(0, 240, 255, 0.1);
+      border-color: rgba(0, 240, 255, 0.5);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+    }
+    .sample-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    /* Range slider */
+    input[type=range] {
+      width: 100%;
+      accent-color: #00f0ff;
+    }
+
+    /* Custom canvas */
+    #meshCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #040408;
+      border-radius: 14px;
+    }
+
+    /* Pulse dot */
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- Top Navigation & Return Bar -->
+  <header class="top-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #00f0ff, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; font-size: 14px;">
+        AHV
+      </div>
+      <div>
+        <div class="display" style="font-size: 14px; font-weight: 700; color: #fff;">
+          Aryan H V <span style="color: #64748b; font-weight: 400;">//</span> <span style="color: #00f0ff;">Deepfake Awareness &amp; Detection System</span>
+        </div>
+        <div class="mono" style="font-size: 10px; color: #94a3b8;">
+          LIVE FORENSIC REASONING RUNTIME &bull; DEPLOYMENT ENVIRONMENT
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; items-center; gap: 10px;">
+      <a href="../../#projects" class="nav-btn btn-ghost">
+        &larr; Back to Portfolio
+      </a>
+      <a href="https://github.com/Aryanhv-653/deepfake-detection-system" target="_blank" rel="noopener noreferrer" class="nav-btn btn-cyan">
+        View GitHub Source &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="main-content">
+    <!-- Header banner -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: gap: 16px;">
+      <div>
+        <div class="mono" style="font-size: 11px; color: #00f0ff; letter-spacing: 2px; margin-bottom: 4px;">
+          SYSTEM STATUS: ONLINE &bull; SAMPLING 468 3D LANDMARKS
+        </div>
+        <h1 class="display" style="font-size: 28px; font-weight: 800; color: #fff;">
+          Interactive Multimedia Forensics Console
+        </h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="mono" style="font-size: 12px; padding: 6px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; display: flex; align-items: center; gap: 6px;">
+          <span class="pulse-dot" style="background: #10b981;"></span> ENGINE ACTIVE
+        </span>
+      </div>
+    </div>
+
+    <!-- 2 Column Layout -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) 2fr; gap: 20px;">
+      
+      <!-- Left Column: Controls & Ingestion Samples -->
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="card">
+          <div class="mono" style="font-size: 11px; text-transform: uppercase; color: #94a3b8; margin-bottom: 12px; letter-spacing: 1px;">
+            1. Ingestion Artifact Stream:
+          </div>
+
+          <button id="s1" class="sample-btn active" onclick="selectSample(0)">
+            <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; margin-bottom: 4px;">
+              <span>Synthetic Face Swap Gen-4</span>
+              <span class="mono" style="color: #ef4444; font-size: 10px;">DEEPFAKE</span>
+            </div>
+            <div class="mono" style="font-size: 10px; color: #64748b;">
+              Confidence: 96.8% &bull; Fourier High-Frequency Spikes
+            </div>
+          </button>
+
+          <button id="s2" class="sample-btn" onclick="selectSample(1)">
+            <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; margin-bottom: 4px;">
+              <span>Authentic Cinema 4K Capture</span>
+              <span class="mono" style="color: #10b981; font-size: 10px;">AUTHENTIC</span>
+            </div>
+            <div class="mono" style="font-size: 10px; color: #64748b;">
+              Confidence: 3.2% &bull; Natural Biological Liveness
+            </div>
+          </button>
+
+          <button id="s3" class="sample-btn" onclick="selectSample(2)">
+            <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; margin-bottom: 4px;">
+              <span>Neural Voice Clone &amp; Lip Re-Sync</span>
+              <span class="mono" style="color: #ef4444; font-size: 10px;">MANIPULATED</span>
+            </div>
+            <div class="mono" style="font-size: 10px; color: #64748b;">
+              Confidence: 91.4% &bull; Mel-Spectrogram Phase Anomaly
+            </div>
+          </button>
+        </div>
+
+        <!-- Detection Probability Gauge -->
+        <div class="card" id="resultCard" style="border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.06);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="mono" id="verdictLabel" style="font-size: 12px; font-weight: 700; color: #f87171;">
+              SYNTHETIC DEEPFAKE DETECTED
+            </span>
+            <span class="mono" id="verdictScore" style="font-size: 22px; font-weight: 800; color: #fff;">
+              96.8%
+            </span>
+          </div>
+
+          <div style="width: 100%; height: 8px; border-radius: 99px; background: rgba(0,0,0,0.5); overflow: hidden; margin-bottom: 12px;">
+            <div id="probBar" style="width: 96.8%; height: 100%; background: #ef4444; transition: width 0.4s ease;"></div>
+          </div>
+
+          <p id="verdictText" style="font-size: 12px; color: #cbd5e1; line-height: 1.6;">
+            Facial boundary warping and high-frequency spectral artifacts exceed threshold. Spatial GAN boundary discontinuities confirmed.
+          </p>
+        </div>
+
+        <!-- Sensitivity Slider -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;" class="mono">
+            <span style="color: #94a3b8;">Detection Sensitivity:</span>
+            <span style="color: #00f0ff; font-weight: 700;" id="sensVal">85%</span>
+          </div>
+          <input type="range" min="50" max="99" value="85" id="sensRange" oninput="updateSensitivity(this.value)">
+          <div style="display: flex; justify-content: space-between; font-size: 10px; color: #64748b; margin-top: 4px;" class="mono">
+            <span>Standard (50%)</span>
+            <span>Zero-Tolerance (99%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Visual Mesh Canvas & Spectral Inspection -->
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="card card-glow-cyan" style="height: 380px; padding: 12px; display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 4px 8px;">
+            <span class="mono" style="font-size: 11px; color: #00f0ff; letter-spacing: 1px;">
+              FACIAL LANDMARK MESH &bull; 468 POINT TRIANGULATION
+            </span>
+            <span class="mono" style="font-size: 10px; color: #64748b;">
+              LATENCY: 14ms &bull; 60 FPS
+            </span>
+          </div>
+
+          <div style="flex: 1; position: relative;">
+            <canvas id="meshCanvas" width="680" height="320"></canvas>
+          </div>
+        </div>
+
+        <!-- Forensic Log Output -->
+        <div class="card" style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px; margin-bottom: 10px;">
+            <span style="color: #00f0ff;">FORENSIC ARTIFACT TELEMETRY STREAM</span>
+            <span style="color: #64748b;">ISO/IEC 27037 VALIDATED</span>
+          </div>
+          <div id="logItems" style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="color: #f87171;">&bull; Anomaly Detected: Micro-expression temporal landmark jitter variance &gt; 3.84</div>
+            <div style="color: #f87171;">&bull; 2D-FFT Spike: Energy concentration in 16kHz quadrant (+18.4 dB)</div>
+            <div style="color: #38bdf8;">&bull; Corneal Specular Inconsistency: Pupil reflection angle deviates by 28.2 degrees</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const samples = [
+      {
+        title: "Synthetic Face Swap Gen-4",
+        type: "manipulated",
+        score: "96.8%",
+        barWidth: "96.8%",
+        barColor: "#ef4444",
+        label: "SYNTHETIC DEEPFAKE DETECTED",
+        labelColor: "#f87171",
+        text: "Facial boundary warping and high-frequency spectral artifacts exceed threshold. Spatial GAN boundary discontinuities confirmed.",
+        logs: [
+          "<span style='color: #f87171;'>&bull; Anomaly Detected: Micro-expression temporal landmark jitter variance &gt; 3.84</span>",
+          "<span style='color: #f87171;'>&bull; 2D-FFT Spike: Energy concentration in 16kHz quadrant (+18.4 dB)</span>",
+          "<span style='color: #38bdf8;'>&bull; Corneal Specular Inconsistency: Pupil reflection angle deviates by 28.2 degrees</span>"
+        ]
+      },
+      {
+        title: "Authentic Cinema 4K Capture",
+        type: "authentic",
+        score: "3.2%",
+        barWidth: "3.2%",
+        barColor: "#10b981",
+        label: "AUTHENTIC LIVENESS CONFIRMED",
+        labelColor: "#34d399",
+        text: "Natural photoplethysmography (PPG) pulse signal verified. Coherent ocular depth and temporal micro-saccades confirmed.",
+        logs: [
+          "<span style='color: #34d399;'>&bull; PPG Signal: Natural cardiovascular blood volume pulse verified in cheek tissue</span>",
+          "<span style='color: #34d399;'>&bull; Spectral Decay: Smooth Gaussian decay observed across all spatial bands</span>",
+          "<span style='color: #34d399;'>&bull; Biological Liveness: Eyelid micro-saccade frequency within normal human range</span>"
+        ]
+      },
+      {
+        title: "Neural Voice Clone & Lip Re-Sync",
+        type: "manipulated",
+        score: "91.4%",
+        barWidth: "91.4%",
+        barColor: "#ef4444",
+        label: "NEURAL VOCAL SPOOF DETECTED",
+        labelColor: "#f87171",
+        text: "Formant frequency phase cancellations detected in 12–16 kHz band. Lip phoneme-to-viseme timing lag exceeds 88 ms.",
+        logs: [
+          "<span style='color: #f87171;'>&bull; Audio Phase Anomaly: Formant F1/F2 phase inversion detected</span>",
+          "<span style='color: #f87171;'>&bull; Viseme-Phoneme Lag: Mouth opening lags audio syllable by 88 milliseconds</span>",
+          "<span style='color: #38bdf8;'>&bull; Neural Vocoder Signature: High-frequency periodic buzz consistent with HiFi-GAN</span>"
+        ]
+      }
+    ];
+
+    let currentSample = 0;
+
+    function selectSample(idx) {
+      currentSample = idx;
+      document.querySelectorAll('.sample-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+
+      const s = samples[idx];
+      document.getElementById('verdictLabel').innerText = s.label;
+      document.getElementById('verdictLabel').style.color = s.labelColor;
+      document.getElementById('verdictScore').innerText = s.score;
+      document.getElementById('probBar').style.width = s.barWidth;
+      document.getElementById('probBar').style.background = s.barColor;
+      document.getElementById('verdictText').innerText = s.text;
+      document.getElementById('logItems').innerHTML = s.logs.join('');
+    }
+
+    function updateSensitivity(val) {
+      document.getElementById('sensVal').innerText = val + '%';
+    }
+
+    // Canvas Mesh Animation
+    const canvas = document.getElementById('meshCanvas');
+    const ctx = canvas.getContext('2d');
+    let scanY = 0;
+    let scanDir = 1;
+
+    function drawMesh() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const isFake = samples[currentSample].type === 'manipulated';
+
+      // Subtle background grid
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.05)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 25) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 25) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // Face Oval
+      ctx.strokeStyle = isFake ? 'rgba(239, 68, 68, 0.6)' : 'rgba(16, 185, 129, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 90, 115, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Landmarks
+      const pts = [
+        {x: cx - 40, y: cy - 25}, {x: cx - 15, y: cy - 25},
+        {x: cx + 15, y: cy - 25}, {x: cx + 40, y: cy - 25},
+        {x: cx, y: cy - 10}, {x: cx, y: cy + 15},
+        {x: cx - 15, y: cy + 18}, {x: cx + 15, y: cy + 18},
+        {x: cx - 25, y: cy + 50}, {x: cx, y: cy + 45}, {x: cx + 25, y: cy + 50}, {x: cx, y: cy + 60},
+        {x: cx - 60, y: cy + 15}, {x: cx + 60, y: cy + 15},
+        {x: cx - 45, y: cy + 75}, {x: cx + 45, y: cy + 75}, {x: cx, y: cy + 95}
+      ];
+
+      // Connect landmarks
+      ctx.strokeStyle = isFake ? 'rgba(239, 68, 68, 0.25)' : 'rgba(0, 240, 255, 0.3)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+          if (d < 50) {
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+      }
+
+      // Draw points
+      pts.forEach(p => {
+        ctx.fillStyle = isFake ? '#ef4444' : '#00f0ff';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Scanning bar
+      scanY += scanDir * 2;
+      if (scanY > canvas.height - 20 || scanY < 20) scanDir *= -1;
+
+      ctx.strokeStyle = isFake ? 'rgba(239, 68, 68, 0.8)' : 'rgba(0, 240, 255, 0.8)';
+      ctx.shadowColor = isFake ? '#ef4444' : '#00f0ff';
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 110, scanY);
+      ctx.lineTo(cx + 110, scanY);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Anomaly Box
+      if (isFake) {
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - 50, cy - 40, 100, 110);
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '10px monospace';
+        ctx.fillText('ANOMALY // 96.8% SYNTHETIC', cx - 50, cy - 46);
+      } else {
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - 60, cy - 45, 120, 145);
+        ctx.fillStyle = '#10b981';
+        ctx.font = '10px monospace';
+        ctx.fillText('VERIFIED // AUTHENTIC', cx - 60, cy - 51);
+      }
+
+      requestAnimationFrame(drawMesh);
+    }
+
+    drawMesh();
+  </script>
+</body>
+</html>

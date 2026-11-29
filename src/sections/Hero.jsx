@@ -24,18 +24,22 @@ export default function Hero() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-cyan-500/15 via-blue-600/10 to-violet-600/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center">
-        {/* Availability Status Badge */}
+        {/* Futuristic Status Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-panel border border-cyan-400/30 text-xs font-mono text-cyan-300 mb-8 shadow-glow-cyan"
+          className="inline-flex items-center space-x-2.5 px-4 py-1.5 sm:py-2 rounded-full glass-panel border border-cyan-400/30 text-[11px] sm:text-xs font-mono mb-8 shadow-glow-cyan"
         >
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
           </span>
-          <span className="tracking-widest uppercase">SYSTEM READY // {personalInfo.status}</span>
+          <span className="tracking-widest uppercase text-neutral-300">
+            <span className="text-cyan-400 font-semibold">BUILDING THE FUTURE</span>{' '}
+            <span className="text-neutral-500">//</span>{' '}
+            <span className="text-neutral-200">Exploring Technology, AI &amp; Innovation</span>
+          </span>
         </motion.div>
 
         {/* Introduction */}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex Motion &amp; Video Studio // Live Environment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #06060a;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    
+    .bg-grid {
+      background-image: 
+        linear-gradient(to right, rgba(236, 72, 153, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 72, 153, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    
+    .top-bar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 10, 18, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-pink {
+      background: rgba(236, 72, 153, 0.15);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      color: #f472b6;
+    }
+    .btn-pink:hover {
+      background: rgba(236, 72, 153, 0.3);
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .main-content {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+    }
+    .card {
+      background: rgba(13, 13, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: rgba(236, 72, 153, 0.2);
+      border-color: rgba(236, 72, 153, 0.6);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+    }
+    
+    input[type=range] {
+      width: 100%;
+      accent-color: #ec4899;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #ec4899, #00f0ff); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; font-size: 14px;">
+        AHV
+      </div>
+      <div>
+        <div class="display" style="font-size: 14px; font-weight: 700; color: #fff;">
+          Aryan H V <span style="color: #64748b; font-weight: 400;">//</span> <span style="color: #f472b6;">Vortex Motion &amp; Video Studio</span>
+        </div>
+        <div class="mono" style="font-size: 10px; color: #94a3b8;">
+          60 FPS GPU TIMELINE COMPOSITOR &bull; PREMIERE/AE PIPELINE
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; items-center; gap: 10px;">
+      <a href="../../#projects" class="nav-btn btn-ghost">
+        &larr; Back to Portfolio
+      </a>
+      <a href="https://github.com/Aryanhv-653/vortex-motion-studio" target="_blank" rel="noopener noreferrer" class="nav-btn btn-pink">
+        View GitHub Source &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <div class="mono" style="font-size: 11px; color: #f472b6; letter-spacing: 2px; margin-bottom: 4px;">
+          GPU COMPOSITOR RUNTIME &bull; WEBGL SHADER PIPELINE
+        </div>
+        <h1 class="display" style="font-size: 28px; font-weight: 800; color: #fff;">
+          Kinetic Motion &amp; Color Grading Studio
+        </h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button id="playBtn" onclick="togglePlay()" class="nav-btn btn-pink" style="padding: 8px 18px; font-size: 13px; font-weight: 700;">
+          &#9658; Play Timeline
+        </button>
+        <button onclick="rewindTimeline()" class="nav-btn btn-ghost" style="padding: 8px 14px;">
+          &#8634; Rewind
+        </button>
+      </div>
+    </div>
+
+    <!-- Monitor Card -->
+    <div class="card" style="padding: 16px; margin-bottom: 20px;">
+      <div style="position: relative; aspect-ratio: 16/9; max-height: 440px; background: #000; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <canvas id="motionCanvas" width="850" height="480" style="width: 100%; height: 100%; object-fit: contain;"></canvas>
+        <div id="filterTag" class="mono" style="position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 6px; font-size: 11px; color: #f472b6;">
+          LUT: Cyberpunk Neon Split
+        </div>
+      </div>
+
+      <!-- Shaders Toolbar -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+        <span class="mono" style="font-size: 11px; text-transform: uppercase; color: #94a3b8; margin-right: 4px;">Post-Process Shaders:</span>
+        <button class="filter-btn active" onclick="setFilter('cyberpunk', 'Cyberpunk Neon Split', this)">Cyberpunk Neon</button>
+        <button class="filter-btn" onclick="setFilter('noir', 'High-Contrast Noir', this)">Noir Monochrome</button>
+        <button class="filter-btn" onclick="setFilter('glitch', 'RGB Channel Split Glitch', this)">RGB Glitch</button>
+        <button class="filter-btn" onclick="setFilter('cinematic', 'Teal & Orange Hollywood Grade', this)">Teal &amp; Orange</button>
+      </div>
+    </div>
+
+    <!-- Multi-Track Timeline -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;" class="mono">
+        <span style="font-size: 12px; color: #cbd5e1;">TIMECODE: <span id="tc" style="color: #00f0ff; font-weight: 700;">00:00:01.40</span> / 00:00:08.00</span>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 11px;">
+          <span style="color: #64748b;">SPEED:</span>
+          <button onclick="setSpeed(0.5, this)" style="padding: 2px 6px; border-radius: 4px; border: 1px solid #334155; background: #0f172a; color: #94a3b8; cursor: pointer;">0.5x</button>
+          <button onclick="setSpeed(1.0, this)" style="padding: 2px 6px; border-radius: 4px; border: 1px solid #ec4899; background: #ec4899; color: #000; font-weight: 700; cursor: pointer;">1.0x</button>
+          <button onclick="setSpeed(2.0, this)" style="padding: 2px 6px; border-radius: 4px; border: 1px solid #334155; background: #0f172a; color: #94a3b8; cursor: pointer;">2.0x</button>
+        </div>
+      </div>
+
+      <input type="range" min="0" max="8" step="0.01" value="1.4" id="scrubber" oninput="scrub(this.value)">
+
+      <!-- Multi-Track Visualizer -->
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;" class="mono">
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 11px;">
+          <span style="width: 70px; color: #64748b;">VIDEO 1:</span>
+          <div style="flex: 1; height: 26px; border-radius: 6px; background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.4); display: flex; align-items: center; padding: 0 10px; color: #f472b6;">
+            [Ae Composition] Kinetic_Typography_Intro.aep
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 11px;">
+          <span style="width: 70px; color: #64748b;">VIDEO 2:</span>
+          <div style="flex: 1; height: 26px; border-radius: 6px; background: rgba(0, 240, 255, 0.15); border: 1px solid rgba(0, 240, 255, 0.35); display: flex; align-items: center; padding: 0 10px; color: #00f0ff;">
+            [Pr Sequence] Hologram_CyberGrade_Scene.prproj
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 11px;">
+          <span style="width: 70px; color: #64748b;">AUDIO 1:</span>
+          <div style="flex: 1; height: 26px; border-radius: 6px; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); display: flex; align-items: center; padding: 0 10px; color: #c084fc;">
+            Synthwave_SubBass_Stem_48kHz.wav (Synchronized)
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let isPlaying = false;
+    let time = 1.4;
+    let speed = 1.0;
+    const duration = 8.0;
+    let activeFilter = 'cyberpunk';
+    let filterName = 'Cyberpunk Neon Split';
+
+    const canvas = document.getElementById('motionCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('playBtn').innerHTML = isPlaying ? '&#10074;&#10074; Pause Timeline' : '&#9658; Play Timeline';
+    }
+
+    function rewindTimeline() {
+      time = 0;
+      updateUI();
+    }
+
+    function scrub(val) {
+      time = parseFloat(val);
+      updateUI();
+    }
+
+    function setSpeed(s, btn) {
+      speed = s;
+      document.querySelectorAll('[onclick^="setSpeed"]').forEach(b => {
+        b.style.border = '1px solid #334155';
+        b.style.background = '#0f172a';
+        b.style.color = '#94a3b8';
+      });
+      btn.style.border = '1px solid #ec4899';
+      btn.style.background = '#ec4899';
+      btn.style.color = '#000';
+    }
+
+    function setFilter(f, name, btn) {
+      activeFilter = f;
+      filterName = name;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('filterTag').innerText = 'LUT: ' + name;
+    }
+
+    function updateUI() {
+      document.getElementById('scrubber').value = time;
+      document.getElementById('tc').innerText = '00:00:0' + time.toFixed(2);
+    }
+
+    function renderLoop() {
+      if (isPlaying) {
+        time += 0.03 * speed;
+        if (time >= duration) time = 0;
+        updateUI();
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      // Apply shader styling
+      if (activeFilter === 'cyberpunk') {
+        canvas.style.filter = 'hue-rotate(90deg) contrast(135%) saturate(160%)';
+      } else if (activeFilter === 'noir') {
+        canvas.style.filter = 'grayscale(100%) contrast(220%)';
+      } else if (activeFilter === 'glitch') {
+        canvas.style.filter = 'invert(15%) contrast(160%) saturate(220%)';
+      } else {
+        canvas.style.filter = 'sepia(30%) contrast(130%) saturate(135%)';
+      }
+
+      // Background grid
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 35) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+
+      // Animated kinetic rings
+      const r = 70 + Math.sin(time * 3) * 20;
+      ctx.strokeStyle = '#00f0ff';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#00f0ff';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ec4899';
+      ctx.shadowColor = '#ec4899';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.7, time, time + Math.PI * 1.5);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Kinetic Typography
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px Space Grotesk, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('VORTEX MOTION COMPOSITOR', cx, cy - 8);
+
+      ctx.font = '12px JetBrains Mono, monospace';
+      ctx.fillStyle = '#f472b6';
+      ctx.fillText(`FRAME: ${(time * 60).toFixed(0)} // 60 FPS GPU PIPELINE`, cx, cy + 22);
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    renderLoop();
+  </script>
+</body>
+</html>

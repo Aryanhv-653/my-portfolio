@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Core // Memory &amp; Kernel Monitor Live Environment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #06070a;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    
+    .bg-grid {
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    
+    .top-bar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 10, 18, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-cyan {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #00f0ff;
+    }
+    .btn-cyan:hover {
+      background: rgba(0, 240, 255, 0.25);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .main-content {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+    }
+    .card {
+      background: rgba(12, 13, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .card-glow-cyan {
+      border-color: rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.06);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .proc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .proc-table th {
+      text-align: left;
+      padding: 10px 12px;
+      color: #64748b;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 500;
+    }
+    .proc-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+    }
+    .proc-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .badge-run { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-sleep { background: rgba(100, 116, 139, 0.2); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.4); }
+    .badge-kernel { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    .btn-kill {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+    }
+    .btn-kill:hover {
+      background: rgba(239, 68, 68, 0.35);
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #00f0ff, #3b82f6); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; font-size: 14px;">
+        AHV
+      </div>
+      <div>
+        <div class="display" style="font-size: 14px; font-weight: 700; color: #fff;">
+          Aryan H V <span style="color: #64748b; font-weight: 400;">//</span> <span style="color: #00f0ff;">Apex Core: Memory &amp; Kernel Monitor</span>
+        </div>
+        <div class="mono" style="font-size: 10px; color: #94a3b8;">
+          ISO C DAEMON DIAGNOSTICS &bull; POSIX /PROC TELEMETRY RUNTIME
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; items-center; gap: 10px;">
+      <a href="../../#projects" class="nav-btn btn-ghost">
+        &larr; Back to Portfolio
+      </a>
+      <a href="https://github.com/Aryanhv-653/apex-core-monitor" target="_blank" rel="noopener noreferrer" class="nav-btn btn-cyan">
+        View GitHub Source &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <div class="mono" style="font-size: 11px; color: #00f0ff; letter-spacing: 2px; margin-bottom: 4px;">
+          DAEMON PID: 1042 &bull; ZERO ALLOCATION TELEMETRY LOOP
+        </div>
+        <h1 class="display" style="font-size: 28px; font-weight: 800; color: #fff;">
+          Realtime Kernel Memory Profiler
+        </h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button onclick="compactMemory()" class="nav-btn btn-cyan" style="padding: 8px 16px; font-size: 12px;">
+          &#9851; Compact Arena Heap
+        </button>
+        <span class="mono" style="font-size: 12px; padding: 6px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; display: flex; align-items: center; gap: 6px;">
+          <span class="pulse-dot" style="background: #10b981;"></span> DAEMON LIVE
+        </span>
+      </div>
+    </div>
+
+    <!-- Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+      <div class="card card-glow-cyan">
+        <div class="mono" style="font-size: 11px; color: #94a3b8; margin-bottom: 6px;">KERNEL CPU UTILIZATION</div>
+        <div class="display" id="cpuVal" style="font-size: 28px; font-weight: 700; color: #00f0ff;">34.8%</div>
+        <div style="height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-top: 8px; overflow: hidden;">
+          <div id="cpuBar" style="height: 100%; width: 34.8%; background: #00f0ff; transition: width 0.4s;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono" style="font-size: 11px; color: #94a3b8; margin-bottom: 6px;">ARENA HEAP ALLOCATION</div>
+        <div class="display" id="memVal" style="font-size: 28px; font-weight: 700; color: #38bdf8;">432 MB / 1024 MB</div>
+        <div style="height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-top: 8px; overflow: hidden;">
+          <div id="memBar" style="height: 100%; width: 42.1%; background: #38bdf8; transition: width 0.4s;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono" style="font-size: 11px; color: #94a3b8; margin-bottom: 6px;">HEAP FRAGMENTATION</div>
+        <div class="display" id="fragVal" style="font-size: 28px; font-weight: 700; color: #a78bfa;">6.8%</div>
+        <div class="mono" style="font-size: 11px; color: #34d399; margin-top: 6px;">Zero page faults detected</div>
+      </div>
+
+      <div class="card">
+        <div class="mono" style="font-size: 11px; color: #94a3b8; margin-bottom: 6px;">SAMPLING TICK RATE</div>
+        <div class="display" style="font-size: 28px; font-weight: 700; color: #34d399;">1,000 &mu;s</div>
+        <div class="mono" style="font-size: 11px; color: #94a3b8; margin-top: 6px;">Direct POSIX /proc hook</div>
+      </div>
+    </div>
+
+    <!-- Arena Memory Visualizer -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div class="mono" style="font-size: 11px; color: #00f0ff; letter-spacing: 1.5px; text-transform: uppercase;">
+          Virtual Memory Arena Block Map (1024 KB Monolithic Block)
+        </div>
+        <div class="mono" style="font-size: 11px; color: #94a3b8;">
+          <span style="display: inline-block; width: 10px; height: 10px; background: #00f0ff; border-radius: 2px; margin-right: 4px;"></span> Allocated
+          <span style="display: inline-block; width: 10px; height: 10px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-left: 12px; margin-right: 4px;"></span> Free
+        </div>
+      </div>
+      <div id="arenaGrid" style="display: flex; gap: 4px; height: 38px; background: #040407; padding: 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+      </div>
+    </div>
+
+    <!-- Process Table -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div class="mono" style="font-size: 12px; font-weight: 700; color: #fff; text-transform: uppercase;">
+          Tracked Processes &amp; Thread Allocations
+        </div>
+        <button onclick="restoreProcesses()" class="nav-btn btn-ghost" style="padding: 4px 10px; font-size: 11px;">
+          &#8634; Reset Process Table
+        </button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="proc-table">
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>NAME</th>
+              <th>STATE</th>
+              <th>CPU %</th>
+              <th>MEM (MB)</th>
+              <th>THREADS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="procBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let processes = [
+      { pid: 1042, name: 'apex_daemon_x86', state: 'RUNNING', cpu: 1.2, memory: 4.8, threads: 4, badge: 'badge-run' },
+      { pid: 2190, name: 'vortex_render_pipeline', state: 'SLEEPING', cpu: 0.1, memory: 42.1, threads: 8, badge: 'badge-sleep' },
+      { pid: 3418, name: 'neurosphere_agent_worker', state: 'RUNNING', cpu: 14.8, memory: 128.5, threads: 12, badge: 'badge-run' },
+      { pid: 4892, name: 'deepfake_fft_inference', state: 'RUNNING', cpu: 22.4, memory: 256.0, threads: 16, badge: 'badge-run' },
+      { pid: 5011, name: 'kcompactd0', state: 'KERNEL', cpu: 0.0, memory: 0.0, threads: 1, badge: 'badge-kernel' },
+    ];
+
+    let heapBlocks = [
+      { size: 64, type: 'alloc', owner: 'apex_core' },
+      { size: 128, type: 'free', owner: 'free_list' },
+      { size: 256, type: 'alloc', owner: 'neurosphere' },
+      { size: 32, type: 'alloc', owner: 'c_runtime' },
+      { size: 512, type: 'alloc', owner: 'fft_buffer' },
+      { size: 64, type: 'free', owner: 'free_list' },
+      { size: 128, type: 'alloc', owner: 'posix_shm' },
+      { size: 256, type: 'free', owner: 'free_list' },
+    ];
+
+    function renderProcesses() {
+      const tbody = document.getElementById('procBody');
+      tbody.innerHTML = processes.map(p => `
+        <tr>
+          <td style="color: #00f0ff;">${p.pid}</td>
+          <td style="font-weight: 600; color: #fff;">${p.name}</td>
+          <td><span class="badge ${p.badge}">${p.state}</span></td>
+          <td>${p.cpu.toFixed(1)}%</td>
+          <td>${p.memory.toFixed(1)} MB</td>
+          <td>${p.threads}</td>
+          <td>
+            ${p.pid === 1042 || p.pid === 5011 
+              ? `<span style="color: #64748b; font-size: 10px;">PROTECTED</span>` 
+              : `<button class="btn-kill" onclick="killProc(${p.pid})">TERMINATE (SIGKILL)</button>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderArena() {
+      const grid = document.getElementById('arenaGrid');
+      const total = heapBlocks.reduce((acc, b) => acc + b.size, 0);
+      grid.innerHTML = heapBlocks.map(b => {
+        const pct = (b.size / total) * 100;
+        const bg = b.type === 'alloc' ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(59, 130, 246, 0.4))' : 'rgba(255, 255, 255, 0.04)';
+        const border = b.type === 'alloc' ? '1px solid rgba(0, 240, 255, 0.6)' : '1px dashed rgba(255, 255, 255, 0.1)';
+        return `
+          <div title="${b.owner}: ${b.size}KB (${b.type})" style="width: ${pct}%; height: 100%; background: ${bg}; border: ${border}; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-family: monospace; color: #cbd5e1; overflow: hidden; white-space: nowrap;">
+            ${b.size >= 64 ? b.size + 'K' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function killProc(pid) {
+      processes = processes.filter(p => p.pid !== pid);
+      renderProcesses();
+    }
+
+    function restoreProcesses() {
+      processes = [
+        { pid: 1042, name: 'apex_daemon_x86', state: 'RUNNING', cpu: 1.2, memory: 4.8, threads: 4, badge: 'badge-run' },
+        { pid: 2190, name: 'vortex_render_pipeline', state: 'SLEEPING', cpu: 0.1, memory: 42.1, threads: 8, badge: 'badge-sleep' },
+        { pid: 3418, name: 'neurosphere_agent_worker', state: 'RUNNING', cpu: 14.8, memory: 128.5, threads: 12, badge: 'badge-run' },
+        { pid: 4892, name: 'deepfake_fft_inference', state: 'RUNNING', cpu: 22.4, memory: 256.0, threads: 16, badge: 'badge-run' },
+        { pid: 5011, name: 'kcompactd0', state: 'KERNEL', cpu: 0.0, memory: 0.0, threads: 1, badge: 'badge-kernel' },
+      ];
+      renderProcesses();
+    }
+
+    function compactMemory() {
+      heapBlocks.sort((a, b) => (a.type === 'alloc' ? -1 : 1));
+      document.getElementById('fragVal').innerText = '1.1%';
+      renderArena();
+    }
+
+    // Telemetry tick
+    setInterval(() => {
+      const cpu = (28 + Math.random() * 18).toFixed(1);
+      document.getElementById('cpuVal').innerText = cpu + '%';
+      document.getElementById('cpuBar').style.width = cpu + '%';
+
+      const mem = Math.floor(410 + Math.random() * 40);
+      document.getElementById('memVal').innerText = `${mem} MB / 1024 MB`;
+      document.getElementById('memBar').style.width = ((mem / 1024) * 100).toFixed(1) + '%';
+    }, 1500);
+
+    renderProcesses();
+    renderArena();
+  </script>
+</body>
+</html>

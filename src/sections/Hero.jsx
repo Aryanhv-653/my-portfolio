@@ -42,6 +42,39 @@ export default function Hero() {
           </span>
         </motion.div>
 
+        {/* Profile Avatar with Premium Futuristic Border & Subtle Glow */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mb-8 group cursor-pointer"
+        >
+          {/* Subtle Ambient Glowing Pulse Aura */}
+          <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-500 to-violet-600 opacity-50 blur-md group-hover:opacity-85 group-hover:blur-lg transition-all duration-500 animate-pulse" />
+
+          {/* Premium Futuristic Circular Border */}
+          <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full p-[3px] bg-gradient-to-tr from-cyan-400 via-sky-300 to-violet-500 shadow-[0_0_25px_rgba(0,240,255,0.35)] group-hover:shadow-[0_0_40px_rgba(0,240,255,0.7)] group-hover:scale-105 transition-all duration-500">
+            {/* Inner Circular Portrait Container */}
+            <div className="w-full h-full rounded-full overflow-hidden bg-[#07070d] border border-cyan-400/40 relative">
+              <img
+                src={`${import.meta.env.BASE_URL}profile.jpg`}
+                alt={personalInfo.name}
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = `${import.meta.env.BASE_URL}profile.webp`;
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Active Status Beacon */}
+          <div className="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#080808] p-0.5 flex items-center justify-center border border-cyan-400/60 shadow-glow-cyan">
+            <span className="w-full h-full rounded-full bg-cyan-400 animate-ping opacity-75 absolute" />
+            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-cyan-400 relative" />
+          </div>
+        </motion.div>
+
         {/* Introduction */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
